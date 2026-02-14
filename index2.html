@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Special Quiz 💙</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: white;
+    }
+    .box {
+      margin-top: 60px;
+      background: white;
+      color: black;
+      padding: 25px;
+      border-radius: 12px;
+      width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    h2 {
+      color: #2196F3;
+      margin-bottom: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .yes { background: #4CAF50; color: white; }
+    .no { background: #f44336; color: white; }
+    .share { background: #2196F3; color: white; display: none; }
+    .score {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    select, input {
+      padding: 8px;
+      width: 90%;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Dear Akshat Jain 💙</h2>
+    <div class="score" id="score">Score: 0/8</div>
+    <h3 id="question">Do you think I am the best girl for you? 💕</h3>
+
+    <div id="buttons">
+      <button class="yes" onclick="answer(true)">Yes</button>
+      <button class="no" onclick="answer(false)">No</button>
+    </div>
+
+    <div id="meetBox" style="display:none;">
+      <select id="meetPlace">
+        <option value="">Where did we first meet?</option>
+        <option value="school">At School</option>
+        <option value="building">At Building</option>
+        <option value="college">At College</option>
+        <option value="garden">At Garden</option>
+      </select>
+
+      <input type="date" id="meetDate">
+
+      <button class="yes" onclick="checkMeetAnswer()">Submit</button>
+    </div>
+
+    <button class="share" id="whatsappBtn" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+
+    <div class="message" id="msg"></div>
+  </div>
+
+<script>
+  const questions = [
+    "Do you think I am the best girl for you? 💕",
+    "Will you always protect me? 🥺",
+    "Do I make you smile every day? 😊",
+    "Will you take me on surprise dates? 🌹",
+    "Will you stay loyal forever? 💍",
+    "Do you miss me when I’m not around? 💭",
+    "Will you choose me over your friends sometimes? 😜",
+    "When did we first meet and where? 💑"
+  ];
+
+  let current = 0;
+  let score = 0;
+
+  function answer(isYes) {
+    const msg = document.getElementById("msg");
+
+    if (!isYes) {
+      msg.style.color = "red";
+      msg.innerText = "❌ Wrong answer 😏 Try again!";
+      return;
+    }
+
+    score++;
+    current++;
+    msg.innerText = "";
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    document.getElementById("score").innerText =
+      "Score: " + score + "/" + questions.length;
+
+    if (current === questions.length - 1) {
+      document.getElementById("question").innerText = questions[current];
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("meetBox").style.display = "block";
+    } else if (current < questions.length) {
+      document.getElementById("question").innerText = questions[current];
+    } else {
+      document.getElementById("question").innerText =
+        "💙 Perfect Score! You are officially my forever person! 💕";
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("meetBox").style.display = "none";
+      document.getElementById("whatsappBtn").style.display = "inline-block";
+    }
+  }
+
+  function checkMeetAnswer() {
+    const place = document.getElementById("meetPlace").value;
+    const msg = document.getElementById("msg");
+
+    if (place === "school") {
+      score++;
+      current++;
+      msg.style.color = "green";
+      msg.innerText = "💙 Correct! You remember our first meeting!";
+      setTimeout(() => {
+        msg.innerText = "";
+        nextQuestion();
+      }, 1500);
+    } else {
+      msg.style.color = "red";
+      msg.innerText = "❌ Wrong! Only 'At School' is correct 😉";
+    }
+  }
+
+  function shareWhatsApp() {
+    const text = encodeURIComponent(
+      "I just completed this romantic quiz and scored " +
+        score +
+        "/" +
+        questions.length +
+        " 💙"
+    );
+    const url = encodeURIComponent(window.location.href);
+    window.open("https://wa.me/?text=" + text + "%20" + url, "_blank");
+  }
+</script>
+
+</body>
+</html>
